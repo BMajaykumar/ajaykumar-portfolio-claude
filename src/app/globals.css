@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #060909;
+  --surface: #0d1414;
+  --line: #1c2725;
+  --text: #e8f0ec;
+  --muted: #94a9a1;
+  --accent: #3ef08c;
+  --accent-2: #7bd8ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-display: var(--font-clash);
+  --font-sans: var(--font-general);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-general), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Animated underline for inline links */
+.link-under {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-under:hover,
+.link-under:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* The query ring that follows the cursor over the hero field */
+.query-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+  box-shadow:
+    0 0 60px -18px color-mix(in srgb, var(--accent) 55%, transparent),
+    inset 0 0 40px -24px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.query-ring::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+/* Retrieval labels shown near activated concept vectors */
+.concept-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  pointer-events: none;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.concept-label .sim {
+  color: var(--muted);
+  margin-right: 0.5em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .query-ring,
+  .concept-label {
+    display: none;
+  }
 }
